@@ -1,0 +1,92 @@
+/* ==================== LAYOUT STYLES ==================== */
+/* Main container and layout structure */
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Main app container - flex layout for header, content, footer */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Content area - scrollable, with padding for header and footer */
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: var(--nav-height);
+    padding-top: var(--header-height);
+    background-color: var(--bg-secondary);
+}
+
+/* Scrollbar styling for webkit browsers */
+.content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+    background: var(--text-light);
+}
+
+/* Page container - for individual page content */
+.page {
+    display: none;
+    animation: fadeIn var(--transition-normal);
+}
+
+/* Show active page */
+.page.active {
+    display: block;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Container for page content padding */
+.page-container {
+    padding: var(--spacing-lg);
+    max-width: 100%;
+}
+
+/* Grid layouts for responsive design */
+.grid {
+    display: grid;
+    gap: var(--spacing-lg);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Responsive grid for mobile */
+@media (max-width: 768px) {
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+}

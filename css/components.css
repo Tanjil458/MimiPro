@@ -1,0 +1,827 @@
+/* ==================== COMPONENTS STYLES ==================== */
+/* Reusable component styles - header, navigation, buttons, etc. */
+
+/* ==================== TOP HEADER ==================== */
+
+/* Header container - fixed at top */
+.top-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    z-index: 999;
+}
+
+/* Left section of header - logo and status */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+/* Application logo */
+.app-logo {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+/* Main logo text */
+.logo-main {
+    color: var(--text-primary);
+}
+
+/* Pro text in logo - colored in purple */
+.logo-pro {
+    color: var(--primary-color);
+}
+
+/* Status badge styling */
+.status-badge {
+    font-size: var(--font-size-sm);
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* Center section of header - sync status */
+.sync-status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Sync icon styling */
+.sync-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--text-light);
+    transition: color var(--transition-normal);
+}
+
+/* Synced state - green */
+.sync-icon.synced {
+    color: var(--secondary-color);
+}
+
+/* Syncing state - purple with animation */
+.sync-icon.syncing {
+    animation: spin 2s linear infinite;
+    color: var(--primary-color);
+}
+
+/* Not synced state - red */
+.sync-icon.not-synced {
+    color: var(--error-color);
+}
+
+/* Sync text */
+.sync-text {
+    color: var(--text-secondary);
+}
+
+/* Right section of header - profile */
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Profile button */
+.profile-btn {
+    padding: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color var(--transition-normal);
+}
+
+/* Profile button hover state */
+.profile-btn:hover {
+    background-color: var(--bg-secondary);
+}
+
+/* Profile icon */
+.profile-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--text-light);
+    stroke-width: 2;
+}
+
+/* ==================== BOTTOM NAVIGATION ==================== */
+
+/* Bottom navigation bar - fixed at bottom */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    height: var(--nav-height);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+/* Navigation item */
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    text-decoration: none;
+    color: var(--text-light);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+/* Navigation item hover state */
+.nav-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+/* Active navigation item - highlighted in purple */
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.nav-item.active .nav-icon {
+    color: var(--primary-color);
+}
+
+/* Navigation icon */
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: var(--spacing-xs);
+    color: inherit;
+    transition: color var(--transition-normal);
+}
+
+/* Navigation label */
+.nav-label {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ==================== BUTTONS ==================== */
+
+/* Primary button */
+.btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    font-weight: 500;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+}
+
+/* ==================== CARDS ==================== */
+
+/* Card component - for product items, order items, etc. */
+.card {
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+/* Card title */
+.card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+/* Card text */
+.card-text {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+}
+
+/* ==================== FORMS ==================== */
+
+/* Input fields */
+.input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    font-family: var(--font-family);
+    transition: border-color var(--transition-normal);
+}
+
+.input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+/* Spin animation for syncing icon */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .bottom-nav {
+        height: 60px;
+    }
+
+    .nav-icon {
+        width: 22px;
+        height: 22px;
+        margin-bottom: 4px;
+    }
+
+    .nav-label {
+        font-size: 10px;
+    }
+
+    .content {
+        padding-bottom: 70px;
+    }
+}
+/* ==================== PRODUCT CARDS & LISTS ==================== */
+
+/* Product list container */
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: 0;
+}
+
+/* Individual product card */
+.product-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    transition: all 0.2s ease;
+}
+
+.product-card:active {
+    background-color: var(--bg-tertiary);
+    transform: scale(0.98);
+}
+
+/* Product icon placeholder */
+.product-icon {
+    font-size: 24px;
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-light);
+    border-radius: var(--border-radius-md);
+    color: white;
+}
+
+/* Product details section */
+.product-details {
+    flex: 1;
+}
+
+.product-name {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.product-info {
+    margin: 4px 0 0 0;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+/* Product action buttons */
+.product-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* ==================== CUSTOMER CARDS & LISTS ==================== */
+
+/* Customer list container */
+.customer-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: 0;
+}
+
+/* Individual customer card */
+.customer-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.customer-card:active {
+    background-color: var(--bg-tertiary);
+    transform: scale(0.98);
+}
+
+/* Customer info section */
+.customer-info {
+    flex: 1;
+}
+
+.customer-name {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.customer-meta {
+    margin: 4px 0 0 0;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+/* Balance section */
+.balance-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-md);
+    min-width: 80px;
+}
+
+.balance-label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.balance-amount {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
+
+/* Balance color codes */
+.balance-red {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.balance-green {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.balance-orange {
+    background-color: #fed7aa;
+    color: #b45309;
+}
+
+/* Customer action buttons */
+.customer-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* ==================== BUTTONS ==================== */
+
+/* Floating add button */
+.btn-add {
+    position: fixed;
+    bottom: 90px;
+    right: var(--spacing-lg);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.btn-add:active {
+    transform: scale(0.95);
+    background-color: var(--primary-dark);
+}
+
+/* Icon buttons (edit, delete) */
+.btn-icon {
+    padding: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:active {
+    background-color: var(--bg-tertiary);
+}
+
+.btn-edit {
+    color: var(--primary-color);
+}
+
+.btn-delete {
+    color: var(--error-color);
+}
+
+.btn-delete-small {
+    padding: 4px;
+    font-size: 14px;
+}
+
+/* Primary button */
+.btn-primary {
+    flex: 1;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:active {
+    background-color: var(--primary-dark);
+    transform: scale(0.98);
+}
+
+/* Secondary button */
+.btn-secondary {
+    flex: 1;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:active {
+    background-color: var(--bg-tertiary);
+    transform: scale(0.98);
+}
+
+/* Back button */
+.btn-back {
+    padding: 8px 12px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-back:active {
+    background-color: var(--bg-tertiary);
+}
+
+/* ==================== SEARCH BAR ==================== */
+
+.search-bar {
+    margin-bottom: var(--spacing-md);
+}
+
+.search-bar input {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.search-bar input::placeholder {
+    color: var(--text-light);
+}
+
+/* ==================== TRANSACTION LIST ==================== */
+
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+/* Individual transaction row */
+.transaction-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+}
+
+/* Transaction icon */
+.transaction-icon {
+    font-size: 24px;
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Transaction details */
+.transaction-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.transaction-type {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+}
+
+.transaction-date {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.transaction-notes {
+    font-size: var(--font-size-sm);
+    color: var(--text-light);
+}
+
+/* Transaction amount */
+.transaction-amount {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    min-width: 100px;
+    text-align: right;
+}
+
+.amount-delivery {
+    color: var(--error-color);
+}
+
+.amount-payment {
+    color: var(--secondary-color);
+}
+
+/* ==================== BALANCE CARD ==================== */
+
+.balance-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.balance-card.balance-red {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.balance-card.balance-green {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.balance-card.balance-orange {
+    background-color: #fed7aa;
+    color: #b45309;
+}
+
+/* ==================== EMPTY STATE ==================== */
+
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-secondary);
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: var(--font-size-base);
+}
+
+/* ==================== MODAL / POPUP ==================== */
+
+/* Modal overlay - semi-transparent background */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+/* Modal container */
+.modal {
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    max-width: 90%;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Modal header */
+.modal-header {
+    margin-bottom: var(--spacing-lg);
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Modal body */
+.modal-body {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Form group */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+}
+
+.form-input {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: var(--bg-primary);
+}
+
+/* Modal footer */
+.modal-footer {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: flex-end;
+}
+
+.btn-save {
+    flex: 1;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-save:active {
+    background-color: var(--primary-dark);
+    transform: scale(0.98);
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel:active {
+    background-color: var(--bg-tertiary);
+    transform: scale(0.98);
+}

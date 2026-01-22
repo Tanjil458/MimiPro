@@ -1,0 +1,51 @@
+/* ==================== RESET & BASE STYLES ==================== */
+
+/* Reset all elements to remove default browser styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Reset list styles */
+ul, ol {
+    list-style: none;
+}
+
+/* Reset link styles */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Reset button styles */
+button {
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Reset form elements */
+input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Remove outline on focus for all elements */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+}
+
+/* Default body styling */
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+/* Remove image borders */
+img {
+    border: none;
+    display: block;
+    max-width: 100%;
+}

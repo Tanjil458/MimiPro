@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MimiPro</title>
+    <!-- Link all CSS files in order - resets first, then variables, layout, components, and pages -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main content area -->
+    <div class="app-container">
+        <!-- Top Header/Navigation Bar -->
+        <header class="top-header">
+            <!-- Logo and branding section -->
+            <div class="header-left">
+                <h1 class="app-logo">
+                    <span class="logo-main">Mimi</span><span class="logo-pro">Pro</span>
+                </h1>
+                <!-- Status badge showing the app is in local mode -->
+                <span class="status-badge">LOCAL MODE</span>
+            </div>
+            
+            <!-- Sync/Backup status indicator in the center -->
+            <div class="sync-status">
+                <!-- Sync icon with animation - shows if data is backed up -->
+                <svg class="sync-icon synced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"></path>
+                </svg>
+                <!-- Text showing sync status -->
+                <span class="sync-text">Data synced</span>
+            </div>
+            
+            <!-- Profile icon on the right side of header -->
+            <div class="header-right">
+                <button class="profile-btn">
+                    <!-- User profile icon -->
+                    <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content area where page content will be displayed -->
+        <div class="content">
+            <!-- Pages will be loaded dynamically here -->
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-tab="orders">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="16" y2="14"></line>
+                <line x1="8" y1="18" x2="16" y2="18"></line>
+            </svg>
+            <span class="nav-label">Orders</span>
+        </a>
+
+        <a href="#" class="nav-item" data-tab="products">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            <span class="nav-label">Products</span>
+        </a>
+
+        <a href="#" class="nav-item" data-tab="customers">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="nav-label">Customers</span>
+        </a>
+
+        <a href="#" class="nav-item" data-tab="report">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="2" x2="12" y2="22"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <span class="nav-label">Report</span>
+        </a>
+    </nav>
+
+    <!-- JavaScript Files - Load in dependency order -->
+    <!-- Router Module: Handles page navigation and tab switching -->
+    <script src="js/ui/router.js"></script>
+    
+    <!-- Database Module: Initializes IndexedDB with all stores -->
+    <script src="js/db/db.js"></script>
+    
+    <!-- Products Database: CRUD operations for products -->
+    <script src="js/db/products.db.js"></script>
+    
+    <!-- Customers Database: CRUD operations for customers -->
+    <script src="js/db/customers.db.js"></script>
+    
+    <!-- Transactions Database: CRUD operations for deliveries and payments -->
+    <script src="js/db/transactions.db.js"></script>
+    
+    <!-- Products Page: UI for displaying and managing products -->
+    <script src="js/pages/products.page.js"></script>
+    
+    <!-- Customers Page: UI for listing customers and their balances -->
+    <script src="js/pages/customers.page.js"></script>
+    
+    <!-- Customer Ledger Page: UI for viewing customer transactions and balance -->
+    <script src="js/pages/customer-ledger.page.js"></script>
+    
+    <!-- App Module: Main application entry point and initialization -->
+    <script src="js/app.js"></script>
+</body>
+</html>
